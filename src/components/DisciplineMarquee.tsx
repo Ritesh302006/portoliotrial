@@ -1,38 +1,37 @@
+import { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
+import { CINEMA_EASE } from './MotionPrimitives';
+
 const ITEMS = [
+  'Full-Stack Development',
   'Artificial Intelligence',
   'Computer Vision',
   'AWS Student Builder Leader',
-  'Full-Stack Web Engineering',
-  'Open Source · Ritesh302006',
-  'Data Structures & Algorithms',
-  'JMIT Radaur · B.Tech CSE',
+  'Cloud Computing',
+  'Open Source',
 ];
 
 export default function DisciplineMarquee() {
-  const repeated = [...ITEMS, ...ITEMS];
+  const ref = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(ref, { once: true, amount: 'some' });
 
   return (
     <div
+      ref={ref}
       aria-label="Core engineering disciplines"
-      className="marquee-wrapper relative overflow-hidden border-b border-white/10 bg-[#070c1a] py-3.5"
+      className="border-b border-[#34204B] bg-[#190C2C] py-4"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#070c1a] to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#070c1a] to-transparent"
-      />
-
-      <div className="marquee-track items-center gap-8 text-xs font-medium tracking-wide text-slate-300">
-        {repeated.map((label, idx) => (
-          <div key={`${label}-${idx}`} className="flex items-center gap-8 whitespace-nowrap shrink-0">
-            <span className={idx % 2 === 0 ? 'text-slate-200' : 'text-cyan-300/90'}>{label}</span>
-            <span aria-hidden="true" className="text-slate-600">
-              ·
-            </span>
-          </div>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2.5 px-4 text-xs font-medium tracking-wide text-[#D4CFD9] sm:px-6 lg:justify-between lg:px-8">
+        {ITEMS.map((label, idx) => (
+          <motion.span
+            key={label}
+            initial={{ opacity: 0, y: 8 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.7, delay: idx * 0.06, ease: CINEMA_EASE }}
+            className="whitespace-nowrap shrink-0"
+          >
+            <span className={idx % 2 === 0 ? 'text-[#FFFFFF]' : 'text-[#D4CFD9]'}>{label}</span>
+          </motion.span>
         ))}
       </div>
     </div>

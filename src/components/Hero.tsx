@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDownRight, ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import HeroThreeScene from './HeroThreeScene';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AnimatedCounter,
-  EASE_CURVE,
+  CINEMA_EASE,
   KineticLetters,
   KineticWords,
   SpotlightCard,
@@ -14,85 +13,38 @@ import { HERO_DISCIPLINES, SOCIAL_LINKS } from '../data/portfolioData';
 const HERO_PHOTO_URL = '/assets/aistudio/WhatsApp_Image_2026-07-28_at_3.47.08_PM_7b1169c6.jpeg';
 
 const HERO_ROLES = [
-  'Computer Science Engineering Student',
+  'Full Stack Developer',
   'AI & ML Enthusiast',
-  'Software Developer',
-  'AWS Student Leader',
+  'Cloud Computing Learner',
+  'AWS Student Builder Leader',
 ];
-
-const heroContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const heroItemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: EASE_CURVE },
-  },
-};
 
 export default function Hero() {
   const [disciplineIndex, setDisciplineIndex] = useState(0);
-  const [activeRoleIdx, setActiveRoleIdx] = useState(0);
   const [bgPhotoFailed, setBgPhotoFailed] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const scrollProgressRef = useRef(0);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const bgTranslateY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
     const interval = window.setInterval(() => {
       setDisciplineIndex((prev) => (prev + 1) % HERO_DISCIPLINES.length);
-    }, 2400);
+    }, 3800);
     return () => window.clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const roleInterval = window.setInterval(() => {
-      setActiveRoleIdx((prev) => (prev + 1) % HERO_ROLES.length);
-    }, 1800);
-    return () => window.clearInterval(roleInterval);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const ratio = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
-      scrollProgressRef.current = ratio;
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const currentDiscipline = HERO_DISCIPLINES[disciplineIndex];
 
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden border-b border-white/10 bg-[#050811] pt-24 pb-14 sm:pt-28 lg:min-h-[820px] lg:pt-32 lg:pb-16"
+      className="relative overflow-hidden border-b border-[#34204B] bg-[#11071F] pt-28 pb-16 sm:pt-32 lg:min-h-[820px] lg:pt-36 lg:pb-16"
     >
-      {/* Layer 1: User's Real Portrait Photo as Top Website Background with Scroll Parallax */}
+      {/* Layer 1: Calm, dramatic portrait backdrop with whisper-soft entrance settle */}
       <motion.div
-        style={{ y: bgTranslateY, scale: bgScale }}
-        initial={{ opacity: 0, scale: 1.07 }}
-        animate={{ opacity: 1, scale: 1.02 }}
-        transition={{ duration: 0.9, ease: EASE_CURVE }}
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full overflow-hidden lg:w-[68%]"
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.45, ease: CINEMA_EASE }}
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full overflow-hidden lg:w-[70%]"
       >
         {!bgPhotoFailed ? (
           <img
@@ -100,99 +52,100 @@ export default function Hero() {
             alt="Ritesh Kumar portrait background"
             referrerPolicy="no-referrer"
             onError={() => setBgPhotoFailed(true)}
-            className="h-full w-full object-cover object-[center_16%] brightness-[0.82] contrast-[1.08] saturate-[0.85]"
+            className="h-full w-full object-cover object-[center_16%] brightness-[0.9] contrast-[1.06] saturate-[0.85]"
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-br from-[#0c1a36] via-[#070d1f] to-[#050811]" />
+          <div className="h-full w-full bg-gradient-to-br from-[#321350] via-[#190C2C] to-[#11071F]" />
         )}
 
-        {/* Measured multi-stop scrims keeping portrait crisp while ensuring >= 4.5:1 text contrast */}
+        {/* Measured multi-stop dark purple cinema scrims */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#050811]/95 via-[#050811]/72 to-[#050811]/40 lg:from-[#050811] lg:via-[#050811]/45 lg:to-[#050811]/75"
+          className="absolute inset-0 bg-gradient-to-r from-[#11071F]/90 via-[#11071F]/62 to-[#11071F]/30 lg:from-[#11071F] lg:via-[#11071F]/34 lg:to-[#11071F]/44"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#050811]/75 via-transparent to-[#050811]"
+          className="absolute inset-0 bg-gradient-to-b from-[#11071F]/58 via-[#321350]/10 to-[#11071F]/95"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_55%_28%,transparent_18%,rgba(5,8,17,0.68)_78%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_62%_32%,rgba(168,85,247,0.08),rgba(17,7,31,0.48)_78%)]"
         />
       </motion.div>
 
-      {/* Architectural Grid & Ambient Glow */}
+      {/* Static architectural hairlines & one-time cinematic purple lighting reveal */}
       <div
         aria-hidden="true"
-        className="architectural-grid pointer-events-none absolute inset-0 z-[1] opacity-55"
+        className="architectural-grid pointer-events-none absolute inset-0 z-[1] opacity-35"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 left-1/4 z-[1] h-[440px] w-[440px] rounded-full bg-cyan-500/10 blur-3xl"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.6 }}
+        transition={{ duration: 1.6, ease: CINEMA_EASE }}
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_58%_50%_at_24%_28%,rgba(50,19,80,0.62),transparent_72%),radial-gradient(ellipse_44%_38%_at_76%_24%,rgba(168,85,247,0.12),transparent_70%)]"
       />
 
-      {/* Layer 2: Full-Hero Interactive Three.js Multi-Object Spatial Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 z-[2]">
-        <HeroThreeScene scrollProgressRef={scrollProgressRef} />
-      </div>
-
-      {/* Layer 3: Foreground Typographic Hierarchy & Metrics */}
+      {/* Layer 2: Foreground Film-Title Sequence Hierarchy */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Typographic Hierarchy with Kinetic Word & Letter Choreography */}
-          <motion.div
-            variants={heroContainerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col justify-center lg:col-span-7"
-          >
+          <div className="flex flex-col justify-center lg:col-span-7">
             <motion.p
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, ease: EASE_CURVE }}
-              className="text-sm font-medium tracking-wide text-cyan-300"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.08, ease: CINEMA_EASE }}
+              className="text-sm font-medium tracking-wide text-[#A855F7]"
             >
-              <KineticWords text="Computer Science Engineering · JMIT Radaur" immediate stagger={0.035} />
+              Computer Science Engineering · JMIT Radaur
             </motion.p>
 
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              <KineticWords text="Hi, I'm" immediate delay={0.05} stagger={0.06} />{' '}
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-6xl">
+              <KineticWords
+                text="Hi, I'm"
+                immediate
+                delay={0.18}
+                stagger={0.07}
+                duration={0.85}
+              />{' '}
               <KineticLetters
                 text="Ritesh Kumar"
-                delay={0.14}
-                stagger={0.032}
-                letterClassName="text-shimmer bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text text-transparent"
+                delay={0.32}
+                stagger={0.036}
+                duration={0.95}
+                letterClassName="bg-gradient-to-r from-[#FFFFFF] via-[#D4CFD9] to-[#A855F7] bg-clip-text text-transparent"
               />
             </h1>
 
-            <p className="mt-4 max-w-2xl font-display text-xl font-medium text-slate-100 sm:text-2xl">
+            <p className="mt-4 max-w-2xl font-display text-xl font-medium text-[#FFFFFF] sm:text-2xl">
               <KineticWords
-                text="Building Intelligent Solutions. Exploring the Future of Technology."
+                text="Building Intelligent Solutions. Shipping Real-World Web Applications."
                 immediate
-                delay={0.28}
-                stagger={0.04}
+                delay={0.58}
+                stagger={0.052}
+                duration={0.85}
               />
             </p>
 
-            {/* Staggered & Sequentially Highlighted Role Line */}
+            {/* Calm, legible role lineup (no flickering color cycling) */}
             <motion.p
-              variants={heroItemVariants}
-              className="mt-4 flex max-w-2xl flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed sm:text-base"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.82, ease: CINEMA_EASE }}
+              className="mt-4 flex max-w-2xl flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed text-[#D4CFD9] sm:text-base"
             >
               {HERO_ROLES.map((role, idx) => (
                 <span key={role} className="inline-flex items-center gap-2">
-                  <motion.span
-                    animate={{
-                      color: activeRoleIdx === idx ? '#67e8f9' : '#cbd5e1',
-                      y: activeRoleIdx === idx ? -1 : 0,
-                    }}
-                    transition={{ duration: 0.28, ease: EASE_CURVE }}
-                    className="font-medium"
+                  <span
+                    className={
+                      idx === HERO_ROLES.length - 1
+                        ? 'font-medium text-[#A855F7]'
+                        : 'font-medium text-[#D4CFD9]'
+                    }
                   >
                     {role}
-                  </motion.span>
+                  </span>
                   {idx < HERO_ROLES.length - 1 && (
-                    <span aria-hidden="true" className="text-slate-600">
+                    <span aria-hidden="true" className="text-[#34204B]">
                       |
                     </span>
                   )}
@@ -200,76 +153,81 @@ export default function Hero() {
               ))}
             </motion.p>
 
-            {/* Dynamic character-animated cycling discipline line */}
-            <motion.div
-              variants={heroItemVariants}
-              className="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-slate-200"
+            {/* Short engaging intro */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.88, delay: 0.96, ease: CINEMA_EASE }}
+              className="mt-4 max-w-xl text-sm leading-relaxed text-[#D4CFD9] sm:text-base"
             >
-              <span className="text-slate-400">Focused on</span>
-              <div className="relative flex h-7 min-w-[260px] items-center overflow-hidden" aria-live="polite">
+              I design and build clean web products, computer vision experiments, and developer utilities while leading cloud and coding communities at JMIT.
+            </motion.p>
+
+            {/* Calm crossfading focus discipline */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 1.08, ease: CINEMA_EASE }}
+              className="mt-4 flex flex-wrap items-center gap-2.5 text-sm text-[#D4CFD9]"
+            >
+              <span className="text-[#D4CFD9]/75">Focused on</span>
+              <div
+                className="relative flex h-7 min-w-[240px] items-center overflow-hidden"
+                aria-live="polite"
+              >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={currentDiscipline}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    variants={{
-                      hidden: {},
-                      visible: { transition: { staggerChildren: 0.018 } },
-                      exit: { opacity: 0, y: -10, transition: { duration: 0.14 } },
-                    }}
-                    className="inline-flex items-center font-mono text-sm font-semibold text-cyan-300"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45, ease: CINEMA_EASE }}
+                    className="font-mono text-sm font-semibold text-[#A855F7]"
                   >
-                    {Array.from(currentDiscipline).map((char, idx) => (
-                      <motion.span
-                        key={`${currentDiscipline}-${idx}`}
-                        variants={{
-                          hidden: { opacity: 0, y: 10 },
-                          visible: {
-                            opacity: 1,
-                            y: 0,
-                            transition: { duration: 0.2, ease: EASE_CURVE },
-                          },
-                        }}
-                        className="inline-block"
-                      >
-                        {char === ' ' ? '\u00A0' : char}
-                      </motion.span>
-                    ))}
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{ opacity: [1, 0, 1] }}
-                      transition={{ duration: 0.85, repeat: Infinity, ease: 'linear' }}
-                      className="ml-1 inline-block h-4 w-[2px] bg-cyan-300"
-                    />
+                    {currentDiscipline}
                   </motion.span>
                 </AnimatePresence>
               </div>
             </motion.div>
 
-            {/* Primary Action Buttons */}
-            <motion.div variants={heroItemVariants} className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 1.2, ease: CINEMA_EASE }}
+              className="mt-7 flex flex-wrap items-center gap-3.5"
+            >
               <a
                 href="#projects"
-                className="btn-kinetic inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-cyan-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_-10px_rgba(34,211,238,0.65)] hover:bg-cyan-400 whitespace-nowrap shrink-0"
+                className="btn-kinetic group inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#A855F7] px-6 py-3 text-sm font-semibold text-[#06020E] shadow-[0_12px_30px_-12px_rgba(168,85,247,0.68)] hover:bg-[#D4CFD9]"
               >
                 <span>Explore My Work</span>
-                <ArrowDownRight className="h-4 w-4" />
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+
+              <a
+                href="#contact"
+                className="btn-kinetic inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-[#34204B] bg-[#190C2C]/90 px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:border-[#A855F7] hover:bg-[#321350]/70"
+              >
+                <Mail className="h-4 w-4 text-[#A855F7]" />
+                <span>Let&apos;s Connect</span>
               </a>
             </motion.div>
 
             {/* Social Links */}
             <motion.div
-              variants={heroItemVariants}
-              className="mt-8 flex flex-wrap items-center gap-3.5 border-t border-white/15 pt-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.9, delay: 1.32, ease: CINEMA_EASE }}
+              className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[#34204B] pt-5 sm:gap-3"
             >
-              <span className="text-xs font-medium text-slate-300">Connect</span>
+              <span className="w-full text-xs font-medium text-[#D4CFD9]/80 sm:w-auto">Connect</span>
               <a
                 href={SOCIAL_LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ritesh Kumar GitHub Profile"
-                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-[#070c1a]/80 px-3.5 py-2 text-xs font-medium text-slate-100 hover:border-cyan-400/50 hover:text-cyan-300"
+                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#34204B] bg-[#190C2C]/85 px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:border-[#A855F7] hover:text-[#A855F7] sm:px-3.5"
               >
                 <Github className="h-4 w-4" />
                 <span>GitHub</span>
@@ -279,80 +237,87 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ritesh Kumar LinkedIn Profile"
-                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-[#070c1a]/80 px-3.5 py-2 text-xs font-medium text-slate-100 hover:border-cyan-400/50 hover:text-cyan-300"
+                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#34204B] bg-[#190C2C]/85 px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:border-[#A855F7] hover:text-[#A855F7] sm:px-3.5"
               >
                 <Linkedin className="h-4 w-4" />
                 <span>LinkedIn</span>
               </a>
               <a
                 href="#contact"
-                aria-label="Send an email message to Ritesh Kumar"
-                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-[#070c1a]/80 px-3.5 py-2 text-xs font-medium text-slate-100 hover:border-cyan-400/50 hover:text-cyan-300"
+                aria-label="Send a message to Ritesh Kumar"
+                className="btn-kinetic inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#34204B] bg-[#190C2C]/85 px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:border-[#A855F7] hover:text-[#A855F7] sm:px-3.5"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email</span>
               </a>
             </motion.div>
-          </motion.div>
+          </div>
 
-          {/* Right Open Stage showcasing the background portrait and multi-object 3D scene unobscured */}
+          {/* Right open stage framing the portrait */}
           <div aria-hidden="true" className="hidden lg:block lg:col-span-5 lg:min-h-[470px]" />
         </div>
 
-        {/* Full-Width Key Metrics Strip with Animated Counters */}
-        <div className="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-8 md:grid-cols-4">
-          <SpotlightCard delay={0.08} className="rounded-xl border border-white/10 bg-[#080f20]/90 p-4 hover:-translate-y-0.5 hover:border-cyan-400/40">
-            <p className="font-mono text-2xl font-semibold text-white">
-              <AnimatedCounter target={9.68} decimals={2} durationMs={650} />
+        {/* Full-Width Key Metrics Strip */}
+        <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#34204B] pt-8 md:grid-cols-4">
+          <SpotlightCard
+            delay={0.08}
+            className="rounded-xl border border-[#34204B] bg-[#190C2C]/92 p-4 hover:border-[#A855F7]"
+          >
+            <p className="font-mono text-2xl font-semibold text-[#FFFFFF] tabular-nums">
+              <AnimatedCounter target={9.68} decimals={2} durationMs={1050} />
             </p>
-            <p className="mt-1 text-xs font-medium text-slate-200">First Semester SGPA</p>
-            <p className="mt-0.5 text-xs text-slate-400">B.Tech CSE · JMIT Radaur</p>
+            <p className="mt-1 text-xs font-medium text-[#FFFFFF]">First Semester SGPA</p>
+            <p className="mt-0.5 text-xs text-[#D4CFD9]/75">B.Tech CSE · JMIT Radaur</p>
           </SpotlightCard>
 
-          <SpotlightCard delay={0.12} className="rounded-xl border border-white/10 bg-[#080f20]/90 p-4 hover:-translate-y-0.5 hover:border-cyan-400/40">
-            <p className="font-mono text-2xl font-semibold text-white">
-              <AnimatedCounter target={100000} prefix="₹" useIndianFormat durationMs={650} />
+          <SpotlightCard
+            delay={0.16}
+            className="rounded-xl border border-[#34204B] bg-[#190C2C]/92 p-4 hover:border-[#A855F7]"
+          >
+            <p className="font-mono text-2xl font-semibold text-[#FFFFFF] tabular-nums">
+              <AnimatedCounter target={100000} prefix="₹" useIndianFormat durationMs={1050} />
             </p>
-            <p className="mt-1 text-xs font-medium text-slate-200">AWS Campus Award</p>
-            <p className="mt-0.5 text-xs text-slate-400">Student Builder Leader</p>
+            <p className="mt-1 text-xs font-medium text-[#FFFFFF]">AWS Campus Award</p>
+            <p className="mt-0.5 text-xs text-[#D4CFD9]/75">Student Builder Leader</p>
           </SpotlightCard>
 
-          <SpotlightCard delay={0.16} className="rounded-xl border border-white/10 bg-[#080f20]/90 p-4 hover:-translate-y-0.5 hover:border-cyan-400/40">
-            <p className="font-mono text-2xl font-semibold text-white">
-              <AnimatedCounter target={19} durationMs={650} />
+          <SpotlightCard
+            delay={0.24}
+            className="rounded-xl border border-[#34204B] bg-[#190C2C]/92 p-4 hover:border-[#A855F7]"
+          >
+            <p className="font-mono text-2xl font-semibold text-[#FFFFFF] tabular-nums">
+              <AnimatedCounter target={19} durationMs={1050} />
             </p>
-            <p className="mt-1 text-xs font-medium text-slate-200">Public GitHub Repos</p>
-            <p className="mt-0.5 text-xs text-slate-400">github.com/Ritesh302006</p>
+            <p className="mt-1 text-xs font-medium text-[#FFFFFF]">Public GitHub Repos</p>
+            <p className="mt-0.5 text-xs text-[#D4CFD9]/75">github.com/Ritesh302006</p>
           </SpotlightCard>
 
-          <SpotlightCard delay={0.2} className="rounded-xl border border-white/10 bg-[#080f20]/90 p-4 hover:-translate-y-0.5 hover:border-cyan-400/40">
-            <p className="font-mono text-2xl font-semibold text-white">
-              <AnimatedCounter target={2029} durationMs={650} />
+          <SpotlightCard
+            delay={0.32}
+            className="rounded-xl border border-[#34204B] bg-[#190C2C]/92 p-4 hover:border-[#A855F7]"
+          >
+            <p className="font-mono text-2xl font-semibold text-[#FFFFFF] tabular-nums">
+              <AnimatedCounter target={2029} durationMs={1050} />
             </p>
-            <p className="mt-1 text-xs font-medium text-slate-200">Expected Graduation</p>
-            <p className="mt-0.5 text-xs text-slate-400">Computer Science Engg.</p>
+            <p className="mt-1 text-xs font-medium text-[#FFFFFF]">Expected Graduation</p>
+            <p className="mt-0.5 text-xs text-[#D4CFD9]/75">Computer Science Engg.</p>
           </SpotlightCard>
         </div>
 
-        {/* Scroll Indicator Cue */}
+        {/* Clean, stationary scroll cue (gentle hover nudge only, no infinite bounce) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.65, duration: 0.5 }}
+          transition={{ delay: 1.45, duration: 0.75, ease: CINEMA_EASE }}
           className="mt-8 flex justify-center"
         >
           <a
             href="#about"
             aria-label="Scroll down to About section"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-cyan-300"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#D4CFD9]/80 transition-colors duration-300 hover:text-[#A855F7]"
           >
             <span>Scroll to explore</span>
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <ChevronDown className="h-4 w-4" />
-            </motion.span>
+            <ChevronDown className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0.5" />
           </a>
         </motion.div>
       </div>

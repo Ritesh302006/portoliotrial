@@ -9,31 +9,47 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --bg-main: #11071f;
+    --bg-darkest: #06020e;
+    --bg-card: #190c2c;
+    --border-purple: #34204b;
+    --glow-purple: #321350;
+    --accent-purple: #a855f7;
+    --text-main: #ffffff;
+    --text-secondary: #d4cfd9;
+    --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html {
-    background-color: #050811;
-    color: #f1f5f9;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: #050811;
-    color: #e2e8f0;
+    background-color: var(--bg-main);
+    color: var(--text-secondary);
     overflow-x: clip;
     letter-spacing: 0.008em;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    color: var(--text-main);
     text-wrap: balance;
   }
 
   *:focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #a855f7;
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(168, 85, 247, 0.35);
+    color: #ffffff;
   }
 }
 
@@ -41,22 +57,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle static architectural hairlines */
 .architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(212, 207, 217, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 207, 217, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-/* Specular spotlight surface with compositor-friendly hover lift */
+/* Studio border illumination & restrained surface specular glow */
 .spotlight-surface {
   --spot-x: 50%;
   --spot-y: 0%;
   position: relative;
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    border-color 420ms var(--ease-cinema),
+    box-shadow 450ms var(--ease-cinema),
+    background-color 380ms var(--ease-cinema);
 }
 
 .spotlight-surface::before {
@@ -66,10 +83,10 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 420ms var(--ease-cinema);
   background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
-    rgba(34, 211, 238, 0.11),
+    460px circle at var(--spot-x) var(--spot-y),
+    rgba(168, 85, 247, 0.11),
     transparent 65%
   );
 }
@@ -79,73 +96,53 @@
 }
 
 .spotlight-surface:hover {
-  box-shadow: 0 18px 44px -18px rgba(6, 182, 212, 0.18);
+  box-shadow:
+    0 22px 48px -22px rgba(6, 2, 14, 0.92),
+    0 0 0 1px rgba(168, 85, 247, 0.36),
+    0 0 36px -14px rgba(168, 85, 247, 0.28);
 }
 
-/* Kinetic CTA shine sweep */
+/* Controlled micro-interaction button transitions (250–380ms, no bounce) */
 .btn-kinetic {
   position: relative;
   overflow: hidden;
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-kinetic:hover {
-  transform: translateY(-1px);
+    background-color 300ms var(--ease-cinema),
+    border-color 300ms var(--ease-cinema),
+    color 300ms var(--ease-cinema),
+    box-shadow 360ms var(--ease-cinema),
+    opacity 260ms var(--ease-cinema);
 }
 
 .btn-kinetic:active {
-  transform: translateY(0) scale(0.985);
+  opacity: 0.92;
 }
 
-/* Animated gradient text shimmer */
-@keyframes text-gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Refined hover underline for navigation links */
+.nav-link-line {
+  position: relative;
 }
 
-.text-shimmer {
-  background-size: 220% 220%;
-  animation: text-gradient-flow 5.5s ease-in-out infinite;
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: rgba(168, 85, 247, 0.55);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-cinema);
 }
 
-/* Smooth editorial marquee ribbon */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-  will-change: transform;
-}
-
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
+.nav-link-line:hover::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .marquee-track {
-    animation: none;
   }
   *,
   *::before,

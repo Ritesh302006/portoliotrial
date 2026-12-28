@@ -54,7 +54,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'aws-campus',
     organization: 'AWS Student Builder Program',
-    role: 'AWS Student Builder Campus Leader',
+    role: 'AWS Student Builder Community Leader',
     period: '2026',
     badgeKey: 'aws-campus',
     responsibilities: [
@@ -83,6 +83,59 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Supporting developer community activities and technical study jams at JMIT.',
       'Promoting Google developer technologies and collaborative team building.',
     ],
+  },
+];
+
+export interface LiveProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  liveUrl: string;
+  image: string;
+  badge: string;
+}
+
+export const LIVE_PROJECTS: LiveProjectItem[] = [
+  {
+    id: 'drawing-opencv',
+    title: 'Drawing with OpenCV',
+    category: 'AI / Computer Vision',
+    description:
+      'An interactive computer vision project focused on drawing functionality using OpenCV.',
+    liveUrl: 'https://dawing-opencv.vercel.app/',
+    image: '/src/assets/images/live_drawing_opencv_1798460268555.jpg',
+    badge: 'Live Project',
+  },
+  {
+    id: 'image-compressor',
+    title: 'Image Compressor',
+    category: 'Web Development / Utility Tool',
+    description:
+      'A web-based image compression tool designed to reduce image file sizes while maintaining image quality.',
+    liveUrl: 'https://image-compress-r8k3.vercel.app/',
+    image: '/src/assets/images/live_image_compressor_1798460267963.jpg',
+    badge: 'Live Project',
+  },
+  {
+    id: 'car-gamers',
+    title: 'Car Gamers',
+    category: 'Gaming / Web Development',
+    description:
+      'An interactive car gaming website featuring a gaming-focused user experience.',
+    liveUrl: 'https://car-gamers.vercel.app/',
+    image: '/src/assets/images/live_car_gamers_1798460272376.jpg',
+    badge: 'Live Project',
+  },
+  {
+    id: 'bmi-calculator',
+    title: 'BMI Calculator',
+    category: 'Web Development / Health Utility',
+    description:
+      'A responsive BMI calculator that helps users calculate their Body Mass Index using height and weight.',
+    liveUrl: 'https://bmi-calculator-five-lake.vercel.app/',
+    image: '/src/assets/images/live_bmi_calculator_1798460268843.jpg',
+    badge: 'Live Project',
   },
 ];
 
@@ -172,6 +225,7 @@ export const FEATURED_PROJECTS: ProjectEntry[] = [
 export interface SkillGroup {
   id: string;
   label: string;
+  description: string;
   accent: string;
   items: {
     name: string;
@@ -184,10 +238,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'programming',
     label: 'Programming Languages',
-    accent: '#38bdf8',
+    description: 'Core languages used for software engineering, algorithms, and automation.',
+    accent: '#A855F7',
     items: [
-      { name: 'Python', levelLabel: 'Applied in Projects', progress: 78 },
-      { name: 'JavaScript', levelLabel: 'Applied in Projects', progress: 80 },
+      { name: 'Python', levelLabel: 'Applied in Projects', progress: 80 },
+      { name: 'JavaScript', levelLabel: 'Applied in Projects', progress: 82 },
+      { name: 'TypeScript', levelLabel: 'Applied in Projects', progress: 76 },
       { name: 'C++', levelLabel: 'Intermediate', progress: 72 },
       { name: 'C', levelLabel: 'Intermediate', progress: 74 },
       { name: 'Java', levelLabel: 'Foundational', progress: 62 },
@@ -195,36 +251,63 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'frontend',
-    label: 'Frontend & Web',
-    accent: '#60a5fa',
+    label: 'Frontend Development',
+    description: 'Responsive interfaces, modern component systems, and fluid interactions.',
+    accent: '#A855F7',
     items: [
-      { name: 'HTML & CSS', levelLabel: 'Applied in Projects', progress: 86 },
-      { name: 'React', levelLabel: 'Applied in Projects', progress: 76 },
-      { name: 'Next.js', levelLabel: 'Applied in Projects', progress: 72 },
-      { name: 'Tailwind CSS', levelLabel: 'Applied in Projects', progress: 82 },
+      { name: 'HTML & CSS', levelLabel: 'Applied in Projects', progress: 88 },
+      { name: 'React', levelLabel: 'Applied in Projects', progress: 78 },
+      { name: 'Next.js', levelLabel: 'Applied in Projects', progress: 74 },
+      { name: 'Tailwind CSS', levelLabel: 'Applied in Projects', progress: 84 },
     ],
   },
   {
-    id: 'ai-data',
-    label: 'AI & Data Science',
-    accent: '#a78bfa',
+    id: 'backend',
+    label: 'Backend Development',
+    description: 'APIs, server-side workflows, databases, and application integration.',
+    accent: '#A855F7',
     items: [
-      { name: 'Artificial Intelligence', levelLabel: 'Intermediate', progress: 70 },
+      { name: 'Node.js & Express', levelLabel: 'Intermediate', progress: 70 },
+      { name: 'REST APIs', levelLabel: 'Applied in Projects', progress: 74 },
+      { name: 'Firebase', levelLabel: 'Intermediate', progress: 68 },
+      { name: 'SQL', levelLabel: 'Foundational', progress: 62 },
+    ],
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    description: 'Computer vision pipelines, data fundamentals, and intelligent prototypes.',
+    accent: '#A855F7',
+    items: [
+      { name: 'Artificial Intelligence', levelLabel: 'Intermediate', progress: 72 },
       { name: 'Machine Learning', levelLabel: 'Intermediate', progress: 68 },
-      { name: 'Computer Vision', levelLabel: 'Applied in Projects', progress: 72 },
-      { name: 'OpenCV', levelLabel: 'Applied in Projects', progress: 70 },
+      { name: 'Computer Vision', levelLabel: 'Applied in Projects', progress: 74 },
+      { name: 'OpenCV', levelLabel: 'Applied in Projects', progress: 72 },
       { name: 'NumPy & Pandas', levelLabel: 'Intermediate', progress: 68 },
     ],
   },
   {
-    id: 'tools',
-    label: 'Developer Tools & Cloud',
-    accent: '#22d3ee',
+    id: 'cloud',
+    label: 'Cloud Computing',
+    description: 'Cloud foundations, deployment platforms, and AWS community leadership.',
+    accent: '#A855F7',
     items: [
-      { name: 'Git & GitHub', levelLabel: 'Applied in Projects', progress: 82 },
-      { name: 'VS Code', levelLabel: 'Applied in Projects', progress: 88 },
-      { name: 'Firebase', levelLabel: 'Intermediate', progress: 66 },
-      { name: 'SQL', levelLabel: 'Foundational', progress: 60 },
+      { name: 'AWS Fundamentals', levelLabel: 'Intermediate', progress: 74 },
+      { name: 'Vercel Deployment', levelLabel: 'Applied in Projects', progress: 82 },
+      { name: 'Cloud Architecture Basics', levelLabel: 'Currently Exploring', progress: 64 },
+      { name: 'Serverless Concepts', levelLabel: 'Currently Exploring', progress: 60 },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Tools & Technologies',
+    description: 'Daily developer tooling, version control, and collaborative engineering.',
+    accent: '#A855F7',
+    items: [
+      { name: 'Git & GitHub', levelLabel: 'Applied in Projects', progress: 84 },
+      { name: 'VS Code', levelLabel: 'Applied in Projects', progress: 90 },
+      { name: 'Data Structures & Algorithms', levelLabel: 'Intermediate', progress: 70 },
+      { name: 'Responsive UI & Accessibility', levelLabel: 'Applied in Projects', progress: 80 },
     ],
   },
 ];
